@@ -26,11 +26,11 @@ public partial class BossPracticeToolPlugin : BaseUnityPlugin
         Harmony.CreateAndPatchAll(typeof(BossPracticeToolPlugin));
         Logger.LogInfo($"Plugin {Name} ({Id}) has loaded!");
         
-        var handlerTypes = Assembly.GetExecutingAssembly().GetTypes() .Where(t => t.GetCustomAttribute<HandlerAttribute>() != null && !t.IsAbstract);
+        var handlerTypes = Assembly.GetExecutingAssembly().GetTypes().Where(t => t.GetCustomAttribute<HandlerAttribute>() != null && !t.IsAbstract);
         foreach (var type in handlerTypes)
         {
             var setupMethod = type.GetMethod("Setup", BindingFlags.Public | BindingFlags.Static);
-            if (setupMethod != null) setupMethod.Invoke(null, null);
+            if (setupMethod != null) setupMethod.Invoke(null, null); else log($"No Setup method found in the {type.Name} class! Make sure to include this:\npublic static void Setup()\n{{\n\tBossPracticeToolPlugin.AddHandler(BOSS_FSM_NAME, Handler);\n\tBossPracticeToolPlugin.log($\"{{BOSS_FSM_NAME}} handler initialized\");\n}}");
         }
     }
     [HarmonyPostfix]
