@@ -49,7 +49,7 @@ public partial class BossPracticeToolPlugin : BaseUnityPlugin
     private static void OnFsmStateEntered(FsmState __instance)
     {
         //! DEBUG
-        //! log(__instance.Fsm.FsmComponent.name);
+        log($"[{__instance.Fsm.FsmComponent.name}]");
         //! DEBUG
         
         if (HANDLERS.TryGetValue(__instance.Fsm.FsmComponent.name, out var handler)) handler(__instance);
